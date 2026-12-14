@@ -1,7 +1,8 @@
 services:
   crawler-manager:
+    # 默认使用 GitHub Actions 推送到 GHCR 的镜像；也可 CM_IMAGE=crawler-manager:latest 走本地构建
+    image: ${CM_IMAGE:-ghcr.io/oceandriel/crawler-manager:latest}
     build: .
-    image: crawler-manager:latest
     container_name: crawler-manager
     restart: unless-stopped
     ports:

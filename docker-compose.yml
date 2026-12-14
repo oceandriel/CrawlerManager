@@ -1,0 +1,18 @@
+services:
+  crawler-manager:
+    build: .
+    image: crawler-manager:latest
+    container_name: crawler-manager
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      CM_HOST: 0.0.0.0
+      CM_PORT: "8000"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./output:/app/output
+      - ./crawlers:/app/crawlers
+    mem_limit: 512m
